@@ -28,9 +28,14 @@ def f(M,d,v):
 git clone https://github.com/Optimax14/robotics-in-977-bytes
 cd robotics-in-977-bytes
 pip install numpy mujoco
-git clone https://github.com/google-deepmind/mujoco_menagerie
+git clone --depth 1 --filter=blob:none --sparse https://github.com/google-deepmind/mujoco_menagerie
+git -C mujoco_menagerie sparse-checkout set unitree_go2 unitree_g1 unitree_h1 boston_dynamics_spot anybotics_anymal_c
 python run.py g1 --shove 0.5
 ```
+
+**On a Mac**, use `mjpython run.py g1 --shove 0.5` instead. MuJoCo's viewer needs it there, and it comes with `pip install mujoco`.
+
+The two `mujoco_menagerie` lines download only the five robots used here (about 200 MB instead of 2.6 GB).
 
 Swap `g1` for `go2`, `spot`, `anymal` or `h1`. `--shove` is how hard it gets pushed, as a sudden change in speed (m/s).
 

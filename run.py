@@ -1,7 +1,7 @@
 """Watch the program in walk.py walk a robot.   python run.py go2|spot|anymal|g1|h1 [--shove 0.6] [--headless]
-Needs: pip install numpy mujoco, and `git clone https://github.com/google-deepmind/mujoco_menagerie` next to this file.
+Needs: pip install numpy mujoco, and mujoco_menagerie next to this file (see README). On a Mac, start it with mjpython instead of python.
 The program gets the model, the simulator state and a speed; it returns joint torques, clipped here to each robot's motor limits."""
-import argparse, os, pathlib, time
+import argparse, os, pathlib, sys, time
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 import mujoco, numpy as np
 
@@ -41,3 +41,4 @@ if __name__ == "__main__":
         if d.subtree_com[1][2] < .6 * height: print(f"fell after {d.time:.1f} s"); break
         if view: view.sync(); time.sleep(max(0, M.opt.timestep - time.time() + start))
     else: print(f"still walking after {d.time:.0f} s, {d.subtree_com[1][0]:.1f} m forward")
+    if view: sys.stdout.flush(); os._exit(0)  # the viewer can hang or crash while Python shuts down, so skip that
